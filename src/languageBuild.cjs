@@ -9,7 +9,9 @@ after("function speak(text,priority=false,tone='play',key=''){","\nif(window.tcL
 after('function silenceCommentators(){','window.tcLang?.stop();')
 after('let txtButton=(id,t)=>{','t=window.tcLang?.tr(t)||t;')
 after('let txt=(el,t)=>{','t=window.tcLang?.tr(t)||t;')
-after('let ticket=goalTicket,ron=!pen&&cristiano(p),messi=!pen&&isMessi(p)',"\nif(window.tcLang?.matchCall('goal',true,'goal',p.name))return\n")
+after('function screamGoal(p,detail=\'\',pen=false){',"\nif(window.tcLang){window.tcLang.goal(p,pen);return}\n")
+after('function shout(){',"\nif(window.tcLang?.celebrating())return\n")
+after('function messiGoal(){',"\nif(window.tcLang?.celebrating())return\n")
 after("function openPrefs(){","window.tcLang?.stop();")
 after("function applyPrefs(save){","if(!prefs.voice)window.tcLang?.stop();")
 return s+'<style>'+read('languages.css')+'</style><script>'+lang+'</script>'

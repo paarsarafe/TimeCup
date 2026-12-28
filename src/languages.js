@@ -87,16 +87,19 @@ function pack(code){
  if(code==='fa')return Promise.resolve(fallbackFA)
  if(!packs.has(code)){
  const base=location.protocol==='file:'?'https://paarsarafe.github.io/TimeCup/':'./'
- const task=fetch(base+'voices/'+code+'.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>{packs.delete(code);return null})
+ const task=fetch(base+'voices/'+code+'.json?v=radio2').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>{packs.delete(code);return null})
  packs.set(code,task)
  }
  return packs.get(code)
 }
 function voiceFor(code){
  const lang=(locale[code]||code).split('-')[0]
- return window.speechSynthesis?.getVoices().find(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang)
+ const quality=v=>/premium|neural|enhanced|natural/i.test(v.name)?3:/espeak|compact/i.test(v.name)?0:1
+ return window.speechSynthesis?.getVoices().filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang).sort((a,b)=>quality(b)-quality(a))[0]
 }
-let serial=0,source,previous=''
+let serial=0,source,previous='',celebrationUntil=0
+const radio=new Audio()
+let previewing=false
 function unlock(){
  try{
  const AC=window.AudioContext||window.webkitAudioContext
@@ -106,25 +109,48 @@ function unlock(){
 }
 function stop(){
  serial++
+ radio.pause()
  if(source){try{source.stop()}catch{}source=null}
 }
 async function playClip(code,key,ticket){
  const data=await pack(code)
- if(serial!==ticket||!data?.[key]||!context)return
- try{
+ if(serial!==ticket||!data?.[key])return false
+ if(context?.state==='running')try{
  const bytes=Uint8Array.from(atob(data[key]),x=>x.charCodeAt(0))
  const decoded=await context.decodeAudioData(bytes.buffer)
  if(serial!==ticket)return
  const gain=context.createGain()
  gain.gain.value=Number(prefs.volume)/100
  source=context.createBufferSource();source.buffer=decoded
- source.connect(gain).connect(context.destination)
+ const live=['lead','goal','chance','range','save','bike','through','lateLevel','lateLead','stop','save2','block','three','counter','chance2'].includes(key)
+ source.playbackRate.value=(live?1.055:1)+(Math.random()-.5)*.032
+ const compressor=context.createDynamicsCompressor()
+ compressor.threshold.value=-15
+ compressor.ratio.value=3
+ compressor.attack.value=.005
+ compressor.release.value=.14
+ const filter=context.createBiquadFilter()
+ filter.type='highpass';filter.frequency.value=78
+ source.connect(filter).connect(compressor).connect(gain).connect(context.destination)
+ source.onended=()=>{if(serial===ticket)source=null}
  source.start()
+ return true
  }catch{}
+ if(serial!==ticket)return false
+ try{
+  radio.src='data:audio/mpeg;base64,'+data[key]
+  radio.volume=Number(prefs.volume)/100
+  await radio.play()
+  return true
+ }catch{return false}
 }
-function play(code,key,words){
+async function play(code,key,words){
  stop()
  const ticket=serial,voice=voiceFor(code)
+ if(code!=='en'){
+ unlock()
+ if(await playClip(code,key,ticket)||ticket!==serial)return
+ }
  if(voice||code==='en'&&window.speechSynthesis){
  const phrase=new SpeechSynthesisUtterance(words)
  phrase.lang=voice?.lang||locale[code]||code
@@ -132,9 +158,53 @@ function play(code,key,words){
  phrase.volume=Number(prefs.volume)/100
  phrase.pitch=key==='goal'?1.32:1
  phrase.rate=key==='goal'?1.08:1
- phrase.onerror=()=>{if(serial===ticket&&code!=='en')playClip(code,key,ticket)}
  window.speechSynthesis.speak(phrase)
- }else if(code!=='en')playClip(code,key,ticket)
+ }
+}
+function goal(player,pen=false){
+ const preview=!player,code=audio.value
+ stopWing();stopLongGoal();silenceCommentators()
+ previewing=preview
+ goalCall.pause();siuAudio.pause()
+ const ticket=goalTicket
+ const special=player&&clubPower(player)==='power'
+ const barca=player&&isMessi(player)&&/^FC Barcelona [0-9]{4}$/.test(teams[player.side])
+ const key=preview||pen||!Object.hasOwn(calls,finishKey)?'goal':finishKey
+ const name=player?.name||''
+ const caption=byId('voiceLine')
+ const shoutText=code==='fa'?'گــــــل!':'GOOOOOOL!'
+ if(!preview){
+  lastCall=performance.now()
+  goalVoiceUntil=lastCall+5000
+  clearTimeout(captionTimeout)
+  caption.textContent=prefs.captions?shoutText+' '+name:''
+  captionTimeout=setTimeout(()=>caption.textContent='',4700)
+  if(!speechOn)return
+ }
+ celebrationUntil=performance.now()+4800
+ let finished=false
+ function follow(){
+  if(finished||ticket!==goalTicket||audio.value!==code||(!preview&&!speechOn))return
+  finished=true
+  longGoal.onended=null
+  if(preview&&!box.open)return
+  const line=tr(calls[key],code)
+  if(!preview&&prefs.captions)caption.textContent=name+' · '+line
+  if(special){siuAudio.currentTime=0;siuAudio.volume=+prefs.volume/100;siuAudio.play().catch(()=>{});return}
+  if(barca&&code==='en'){goalCall.currentTime=0;goalCall.volume=+prefs.volume/100;goalCall.play().catch(()=>{});return}
+  if(code==='en'){
+   if(preview){
+    const clip=boothClips.first?.[0]
+    if(clip){boothPlayer.src=clip[1];boothPlayer.volume=+prefs.volume/100;boothPlayer.play().catch(()=>{})}
+   }else boothCall(key==='goal'?'first':key,line,true,'finish')
+  }else play(code,key,line)
+ }
+ longGoal.onended=follow
+ longGoal.volume=Number(prefs.volume)/100
+ longGoal.currentTime=0
+ longGoal.playbackRate=1
+ longGoal.play().catch(e=>{if(e.name!=='AbortError')follow()})
+ setTimeout(()=>{if(!finished&&ticket===goalTicket){longGoal.pause();follow()}},3100)
 }
 function matchCall(key,priority,tone,text){
  const code=audio.value
@@ -162,7 +232,7 @@ function voiceSettings(){
  byId('voiceLine').dir=rtl(code)?'rtl':'ltr'
  byId('boothMode').closest('label').hidden=code!=='en'
  byId('voiceExample').textContent=''
- if(code!=='en'&&!voiceFor(code))pack(code)
+ if(code!=='en')pack(code)
 }
 ui.onchange=()=>{save();menu()}
 audio.onchange=()=>{stopLongGoal();silenceCommentators();byId('voiceLine').textContent='';save();voiceSettings();unlock()}
@@ -170,11 +240,12 @@ byId('voiceTest').onclick=()=>{
  unlock();silenceCommentators()
  const line=tr(calls.goal,audio.value)
  byId('voiceExample').textContent=line
- play(audio.value,'goal',line)
+ goal(null)
 }
+box.addEventListener('close',()=>{if(previewing){previewing=false;stopLongGoal();silenceCommentators();celebrationUntil=0}})
 byId('defaults').addEventListener('click',()=>{ui.value=audio.value='en';silenceCommentators();save();menu();voiceSettings()})
 document.addEventListener('pointerdown',()=>{if(audio.value!=='en'&&context?.state!=='running')unlock()},true)
-window.tcLang={stop,matchCall,tr,code:()=>audio.value}
+window.tcLang={stop,matchCall,tr,goal,celebrating:()=>performance.now()<celebrationUntil,code:()=>audio.value}
 menu();voiceSettings()
 monitor.observe(document.body,{subtree:true,childList:true,characterData:true})
 })()

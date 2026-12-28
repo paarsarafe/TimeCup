@@ -34,7 +34,7 @@ See the data credits and photo links in the game. Third parties retain their rig
 
 Open Settings to select a menu language and a commentary language independently. Select Test voice to hear a sample. TimeCup saves both choices in the browser. Select فارسی (Farsi) for Persian.
 
-English retains the original commentary options. Other languages use the device speech engine when a matching voice is available. TimeCup includes backup speech clips generated with eSpeak NG. The Farsi clips are embedded. Other backup packs load from the site when needed. The translated captions also work with commentary sound off.
+English retains its broadcast and system options. Other languages use [neural speech packs](voices/CREDITS.md). Farsi is embedded. Other packs load from the site when selected. Device voices can play if a pack is unavailable. The game plays a recorded goal shout before the follow-up. Select Test voice to hear the sequence.
 
 The menu and match translations use machine translation with manual corrections. Some game text, player names, special recordings and classic modes keep their original language.
 
