@@ -1,0 +1,11 @@
+{
+  "name": "timecup",
+  "private": true,
+  "scripts": {
+    "build": "node src/build.cjs",
+    "test": "node test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

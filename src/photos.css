@@ -1,0 +1,8 @@
+<style>
+#playerDeck .photoActions{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+#playerDeck .photoActions button{padding:0 13px;font-size:13px;border-radius:22px}
+#playerDeck .photoActions #deckSave{padding:0 14px}
+#playerDeck .photoActions button:disabled{opacity:.45}
+@media(max-width:420px){#playerDeck .photoActions button,#playerDeck .photoActions #deckSave{padding:0 9px;font-size:12px;gap:4px}}
+@media(orientation:landscape) and (max-height:480px) and (min-width:680px){#playerDeck .photoActions button,#playerDeck .photoActions #deckSave{font-size:11px;padding:4px 8px;min-height:30px;flex-direction:row}#playerDeck .photoActions svg{display:none}}
+</style>
