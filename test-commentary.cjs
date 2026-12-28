@@ -8,6 +8,7 @@ const {pathToFileURL}=require('node:url')
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  await p.addInitScript(()=>{
+  localStorage.setItem('timecup.music','off') // the start page music is not commentary
   window.plays=[]
   const play=HTMLMediaElement.prototype.play
   HTMLMediaElement.prototype.play=function(...a){if(this.volume)window.plays.push([this.src.startsWith('data:audio/mpeg')?'clip':'audio',this.duration,performance.now()]);return play.apply(this,a)}
@@ -34,7 +35,7 @@ const {pathToFileURL}=require('node:url')
  assert(report[0].some(a=>a[0]==='audio'&&(a[1]>2||process.argv.includes('webkit'))))
  assert(report[0].some(a=>a[0]==='clip'&&a[2]-report[0][0][2]>2000))
  assert.match(report[1],/گل/)
- await p.evaluate(()=>{window.plays=[];prefs.voice=false;applyPrefs(false);screamGoal(players[0])})
+ await p.evaluate(()=>{window.plays=[];prefs.voice=false;prefs.fans='0';applyPrefs(false);screamGoal(players[0])})
  await p.waitForTimeout(200)
  assert.equal(await p.evaluate(()=>window.plays.length),0)
  assert.deepEqual(errors,[])

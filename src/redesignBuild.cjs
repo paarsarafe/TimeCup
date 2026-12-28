@@ -73,5 +73,11 @@ swap("rect(-46,-27,92,54,'#174e35')","rect(-46,-27,92,54,'#123d28')")
 swap("let c=i%2?'#dfff42':'#46c4ff';","let c=i%2?'#cdfb45':'#e8eee6';")
 swap("g.save();g.scale(1,.38);circle(0,.86,.85,'#052f3980');g.restore()","g.save();g.lineCap='round';for(const [a,b] of [[1.35,.42],[-1.35,.42],[1.2,-.3],[-1.2,-.3]])line(0,.62,a,.62+b,'#02140c42',.36);g.scale(1,.38);circle(0,1.62,.62,'#02140c80');g.restore()")
 
-return s+'<style>'+read('redesign.css')+'</style><script>'+read('redesign.js')+'</script>'
+// The touch editions run the website: they open in 3D. A view saved before this change switches once, later choices stay.
+if(s.includes("graphics:'2d',mobile:'on'")){
+ swap("graphics:'2d',mobile:'on'","graphics:'3d',mobile:'on'")
+ swap("try{Object.assign(prefs,JSON.parse(localStorage.getItem(prefsKey))||{})}catch{}","try{Object.assign(prefs,JSON.parse(localStorage.getItem(prefsKey))||{});if(!localStorage.getItem('timecup.opens3d')){prefs.graphics='3d';localStorage.setItem(prefsKey,JSON.stringify(prefs));localStorage.setItem('timecup.opens3d','1')}}catch{}")
+}
+const music=require('fs').readFileSync('menuMusic.mp3').toString('base64')
+return s+'<style>'+read('redesign.css')+'</style><script>'+read('redesign.js')+'</script><script>'+read('menuMusic.js').replace('MUSICDATA',()=>music)+'</script>'
 }

@@ -46,6 +46,12 @@ function nationalOptions(y){
  eligibleRosterCache.set(y,opts)
  return opts
 }
+// Always listed. Picking one outside its years moves to its closest recorded squad.
+const pastCountries=['West Germany','Soviet Union']
+function nearestNationalYear(n,y){
+ if(!pastCountries.includes(n)||nationalOptions(y).includes(n))return y
+ return Object.keys(archive.National[n]).map(Number).filter(v=>nationalOptions(v).includes(n)&&nationalLineup(n,v).pick===v).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y))[0]
+}
 function nationalLineup(n,y){
  const records=nationalRecords(n,y)
  const year=Object.keys(records).map(Number).filter(v=>Math.abs(v-y)<=4).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y)||a-b)[0]

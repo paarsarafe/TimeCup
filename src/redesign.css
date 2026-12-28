@@ -78,11 +78,11 @@ body.stageLive #menu .arena{display:none}
 /* Wide screens: teams at the sides, line-ups in the open middle */
 @media(min-width:1100px){
 #menu{padding:0;display:block}
-#menu main{width:100%;max-width:none;min-height:100vh;min-height:100dvh;margin:0;padding:0 clamp(24px,2.4vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:84px auto minmax(0,1fr) auto;align-items:center}
+#menu main{width:100%;max-width:none;min-height:100vh;min-height:100dvh;margin:0;padding:0 clamp(24px,2.4vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;grid-template-rows:84px auto minmax(0,1fr) auto;align-items:center}
 #menu .brand,#menu #careerBox{display:contents}
 #menu .brand h1{grid-area:1/1;margin:0;margin-inline-end:38px!important;white-space:nowrap}
 #menu #careerBox header{grid-area:1/2;gap:18px;align-self:stretch;flex-wrap:nowrap}
-#menu .brand>button:not(#settingsOpen){grid-area:1/3}#menu .brand>#settingsOpen{grid-area:1/4;float:none}
+#menu .brand>button{grid-area:1/4}#menu .brand>#menuMusic{grid-area:1/3}#menu .brand>#settingsOpen{grid-area:1/5;float:none}
 #menu .modes{gap:26px!important;flex:0 1 auto;align-self:stretch}
 #menu .modes button{height:auto;flex:none;padding:4px 0 0}
 #menu #careerBox :is(#penOnly,#continueCareer){min-height:40px}
@@ -221,3 +221,6 @@ body #game #hud.league{top:5px;height:36px;line-height:36px;font-size:16px;max-w
 }
 @media(max-width:360px){body #game #hud.league{font-size:13px}#hud.league .goals{font-size:16px;padding:0 6px}#hud.league .squadName,#hud.league .squadName:nth-child(3){padding:0 6px 0 9px}#hud .clockFace{font-size:13px;min-width:40px}}
 @media(prefers-reduced-motion:reduce){#game:not([hidden]):after,body.reviewing #review:after{display:none}body.goalNow #game #message,body.goalNow #game #message:before{animation:none}}
+
+/* Start page music */
+#menu .brand #menuMusic{min-width:44px;padding:0 10px;justify-content:center}#menuMusic svg{display:block!important;width:22px;height:22px}#menuMusic[aria-pressed=false] .sound,#menuMusic[aria-pressed=true] .off{display:none}

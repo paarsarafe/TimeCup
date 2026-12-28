@@ -11,7 +11,8 @@ if(!Object.keys(t).length){
 }
 `+s.slice(j)
 change("(guest?'Guest players from '+guest+' · ':'')+","")
-change("loc.onchange=()=>populate()", "loc.onchange=()=>{if(mode.selectedIndex===1)preferredCountry=loc.value;populate()}")
+change("function kitFor(name,y,side,away){","baseKits['West Germany']=['ffffff','15181c','15181c','Plain'];baseKits['Soviet Union']=['d0161b','ffffff','ffffff','Plain']\nfunction kitFor(name,y,side,away){")
+change("loc.onchange=()=>populate()", "loc.onchange=()=>{if(mode.selectedIndex===1){preferredCountry=loc.value;customYear.value=nearestNationalYear(loc.value,+customYear.value)}populate()}")
 change("function show(){\nlet t=records(),y=+customYear.value,res=squadSource(loc.value,t,y)",`let preferredCountry=''
 function refreshCountries(preferred){
  preferredCountry=preferred
@@ -19,6 +20,8 @@ function refreshCountries(preferred){
  const names=nationalOptions(v)
  const wanted=equivalentNation(preferred,v)
  options(loc,names,names.includes(wanted)?wanted:['Argentina','Portugal','Brazil','England'].filter(n=>names.includes(n))[i]||names[0])
+ for(const n of pastCountries)if(!names.includes(n))loc.add(new Option(n,n),[...loc.options].find(o=>o.value.localeCompare(n)>0)||null)
+ for(const o of loc.options)if(o.value==='Soviet Union')o.textContent='Soviet Union (USSR)'
  loc.dataset.listYear=v
 }
 function show(){

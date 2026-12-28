@@ -21,6 +21,11 @@ if(failures.length||!lines)throw Error('National selection check failed');return
 console.log(await p.evaluate(()=>{
 let a=cards[0],[m,c,y]=a.querySelectorAll('select'),v=a.querySelector('input[type=number]')
 m.selectedIndex=1;m.onchange();c.value='Germany';c.onchange()
+for(const n of ['West Germany','Soviet Union']){
+ v.value=2027;v.oninput();c.value=n;c.onchange()
+ if(c.value!==n||!nationalActive(n,+v.value)||a.querySelectorAll('ol label').length!==11)throw Error('Past country failed: '+n)
+}
+v.value=2027;v.oninput();c.value='Germany';c.onchange()
 let report=[]
 for(let year of [1974,1990,1992,2026,1901,1954,1974]){
  v.value=year;v.oninput()
