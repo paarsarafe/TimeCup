@@ -1,0 +1,19 @@
+#languageBox{margin:8px 0 16px;padding:8px 14px 12px;border-radius:15px;background:#1c3552}
+#languageBox label:first-child{border:0}
+#languageBox label{align-items:center;gap:8px}
+#languageBox select{min-width:0;flex:0 0 50%;font-size:16px}
+#languageBox span{overflow-wrap:anywhere}
+#voiceTest{color:#09203a;background:#dfff42;border:0;border-radius:18px;padding:8px 15px;margin-block:6px;min-height:38px}
+#voiceExample{display:inline-block;margin-inline-start:10px;color:white}
+#settings label[hidden]{display:none!important}
+.international #settings label{align-items:center;gap:6px;overflow-wrap:anywhere}
+.international #settings select{flex-shrink:0;max-width:55%}
+.international #menu button,.international #settings button,.international #settings small{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.international #pad button{font-size:11px;overflow-wrap:anywhere;line-height:1.05;padding:2px}
+.international #menu[dir=rtl] :is(input,select),#settings[dir=rtl] select{text-align:start}
+#menu[dir=rtl] .yearBox input,#menu[dir=rtl] .stepYear{direction:ltr}
+#menu[dir=rtl] button,#settings[dir=rtl] button{letter-spacing:normal}
+#menu[dir=rtl] #settingsOpen{right:auto;left:0}
+#menu[dir=rtl] :is(h1,header,summary,label,button,b),#settings[dir=rtl] :is(h2,span,label,b,button){letter-spacing:normal}
+.international #game :is(#back,#view,#sound,#manage){white-space:normal;line-height:1.1;overflow-wrap:anywhere}
+.international #pad button[data-long]{font-size:10px}

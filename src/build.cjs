@@ -16,7 +16,8 @@ for(const i of templates.keys()){
  const start=base.lastIndexOf('const lookData=')
  if(start<0)throw Error('no match')
  const s=require('./nationalPatch.cjs')(base.slice(0,start),read).replace('<button id="deckSave"',`<div class="photoActions"><input type="file" hidden accept="image/jpeg,image/png,image/webp" id="portraitFile"><button type="button" onclick="document.getElementById('portraitFile').click()">Add photo</button><button id="portraitReset" type="button" hidden>Reset</button><button id="deckSave"`).replace('Save card</button>','Save card</button></div>')+script+'\n</script>'+read('photos.css')
- fs.writeFileSync(file,s);console.log(file,s.length)
+ const localized=require('./languageBuild.cjs')(s,read)
+ fs.writeFileSync(file,localized);console.log(file,localized.length)
 }
 
 

@@ -29,3 +29,13 @@ Install Chrome. Run `npm ci` and then `npm test`. The test checks national team 
 ## Credits
 
 See the data credits and photo links in the game. Third parties retain their rights to their photos, audio, and data. Check the terms for these materials before public distribution.
+
+## Languages and commentary
+
+Open Settings to select a menu language and a commentary language independently. Select Test voice to hear a sample. TimeCup saves both choices in the browser. Select فارسی (Farsi) for Persian.
+
+English retains the original commentary options. Other languages use the device speech engine when a matching voice is available. TimeCup includes backup speech clips generated with eSpeak NG. The Farsi clips are embedded. Other backup packs load from the site when needed. The translated captions also work with commentary sound off.
+
+The menu and match translations use machine translation with manual corrections. Some game text, player names, special recordings and classic modes keep their original language.
+
+Run `node test-languages.cjs` to check language selection and persistence in Chrome. Run `node test-packs.cjs` to check the translation tables and decode the backup clips.
