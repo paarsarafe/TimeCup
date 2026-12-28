@@ -1,0 +1,223 @@
+/* Match-night look. Colour comes from the kits; lime marks only the selection and the main action. */
+@font-face{font-family:TimeCupDisplay;src:local('Bahnschrift');font-stretch:75% 100%;font-weight:300 700}
+body{--ink:#0b0f14;--slab:#11171de8;--lift:#1a2229;--rule:#ffffff1f;--text:#f3f5ef;--quiet:#aab4b5;--lime:#cdfb45;
+--disp:TimeCupDisplay,Bahnschrift,'DIN Condensed','Avenir Next Condensed','Roboto Condensed','Arial Narrow',sans-serif;
+--ui:'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;--glass:var(--slab);--edge:1px solid var(--rule);--depth:none;--cut:14px;background:var(--ink);color:var(--text)}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+/* Menu frame */
+body:not(.spaceMatch) #menu{background:var(--ink)}
+body.stageLive:not(.spaceMatch) #menu{background:linear-gradient(90deg,#0b0f14d9,#0b0f1400 34% 66%,#0b0f14d9),linear-gradient(#0b0f14d0,#0b0f1400 24% 62%,#0b0f14e6)}
+body.stageLive #menu .arena{display:none}
+#menu .arena{filter:saturate(.55) brightness(.6)}
+#menu :is(article,#careerBox,#cup,.playbar,.brand button,#settingsOpen){backdrop-filter:none;box-shadow:none;border-radius:0}
+#menu .brand h1{font:700 44px/1 var(--disp);font-stretch:75%;font-style:normal;letter-spacing:-.01em;text-transform:uppercase}
+#menu h1 svg{transform:none;color:var(--lime);width:32px;height:32px}
+#menu h1 em{font-style:normal;color:var(--text);font-weight:300}
+#menu .brand button,#menu #settingsOpen{background:none;border:0;color:var(--quiet);font:600 15px var(--ui);border-radius:4px}
+#menu .brand button:hover{color:var(--text);background:#ffffff14;box-shadow:none}
+#menu button,dialog button{border-radius:4px}
+#menu button:active,dialog button:active{transform:translateY(1px)}
+
+/* Mode tabs */
+#menu #careerBox{background:none;border:0;padding:0}
+#menu .modes button{font:600 20px/1 var(--disp);font-stretch:80%;border-radius:0;color:var(--quiet)!important;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+#menu .modes button:hover{color:var(--text)!important;box-shadow:none;border-color:#ffffff4d}
+#menu .modes button[aria-pressed=true]{background:none!important;color:var(--text)!important;box-shadow:none;border-color:var(--lime)}
+#menu #careerBox :is(#penOnly,#continueCareer){font:600 17px/1 var(--disp);font-stretch:80%;border-radius:4px;background:#ffffff12!important;border:0}
+#menu #careerBox #continueCareer{color:var(--ink)!important;background:var(--lime)!important}
+#menu #careerText{background:var(--slab);padding:14px 20px;margin-top:12px}
+#menu #careerText p{margin:0;max-width:90ch}#menu #careerText #record{font:600 18px var(--disp);color:var(--text);margin-bottom:6px}
+#menu #careerBox #who{border-radius:4px;margin:0 0 10px;background-color:var(--lift)}
+
+/* Team panels: a shirt and trim bar runs down the outer edge */
+#menu article{background:var(--slab);border:0;padding:20px 22px 20px 34px;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+#menu article:before{content:'';position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(90deg,var(--shirt,var(--kit)) 64%,var(--trim,#fff) 64%)}
+#menu article+article{padding:20px 34px 20px 22px;clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut))}
+#menu article+article:before{inset:0 0 0 auto;transform:scaleX(-1)}
+/* The club search list must not be cut off by the panel shape. */
+#menu article:focus-within{clip-path:none}
+#menu article header b{letter-spacing:0;font:600 15px var(--ui);color:var(--quiet)}#menu article header b svg{color:var(--quiet)}
+#menu .identity{gap:14px;margin:14px 0 18px;align-items:center}
+#menu .identity h2{font:700 clamp(30px,2.35vw,44px)/.95 var(--disp);font-stretch:75%;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 7px}
+#menu .identity span{color:var(--quiet);font:500 14px var(--ui)}
+#menu .identity strong{font:700 58px/.85 var(--disp);font-stretch:75%;letter-spacing:-.02em;color:var(--text)}
+#menu .identity small{font:600 11px var(--ui);letter-spacing:.02em;color:var(--quiet);margin-top:9px;white-space:nowrap}
+#menu .identity canvas{width:74px;filter:none}
+#menu :is(article,#cup) :is(select,.yearBox,input),#menu article .pair .stepYear,#menu article .pair .yearBox,dialog select,#menu article header select{background-color:var(--lift);border:1px solid transparent;border-radius:4px;color:var(--text)}
+#menu :is(article,#cup) select:hover,#menu .stepYear:hover,dialog select:hover{background-color:#26313a;border-color:#ffffff33}
+#menu article .yearBox input,#menu article ol input,#menu article .extras input{background:transparent}
+#menu article .yearBox input{color:var(--text);font-weight:700}
+#menu option,dialog option{background:#161d23}
+#menu article>small,#menu article>small[style]{color:var(--quiet)!important;font-size:13px}
+#menu article>small[style*="207, 130"],#menu article>small[style*="ffcf82"]{color:#ffcf82!important}
+#menu .finder>div{background:#1a2229;border-radius:4px;box-shadow:0 14px 34px #000a}
+#menu .finder button{background:none;font-weight:500}#menu .finder button:hover{background:#ffffff1c}
+#menu .squad>summary,#menu article .openCards{border:0;border-radius:4px;background:#ffffff12;color:var(--text)}
+#menu article .openCards:hover,#menu .squad>summary:hover{background:#ffffff26}
+#menu .squad>summary .topPlayer{color:var(--quiet)!important;font-weight:600!important}
+#menu .squad ol label{border-bottom:1px solid #ffffff12;margin:0;padding:4px 0}
+#menu .squad ol select{color:var(--quiet)}
+#menu .squad ol input{border:0}
+#menu .ratingChip,#menu .squad .ratingChip{font:700 17px var(--disp);border:0;border-radius:3px;background:#2a343b;color:var(--text)}
+#menu .ratingChip[data-level="2"]{background:#4d4526;color:#ffe59b}
+#menu .ratingChip[data-level="3"]{background:#e9c65b;color:#231900}
+#menu .ratingChip[data-level="4"]{background:var(--lime);color:var(--ink)}
+#menu section .versus{display:none}
+
+/* Start bar */
+#menu .playbar{border:0;background:none;padding:0}
+#menu #matchViews button{font:600 16px/1 var(--disp);font-stretch:80%;border-radius:0;background:#ffffff12!important;color:var(--quiet)!important}
+#menu #matchViews button[aria-pressed=true]{background:var(--text)!important;color:var(--ink)!important;box-shadow:none}
+#menu #start,#cup button.primary{background:var(--lime)!important;color:var(--ink)!important;border-radius:0;box-shadow:none;text-transform:uppercase;font:700 32px/1 var(--disp)!important;font-stretch:75%!important;letter-spacing:0;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+#menu #start:hover,#cup button.primary:hover{background:#e2ff7f!important;filter:none}
+/* A clipped button hides an outer outline, so its focus ring sits inside. */
+#menu #start:focus-visible,#cup button.primary:focus-visible{outline:3px solid var(--ink);outline-offset:-8px}
+
+/* Wide screens: teams at the sides, line-ups in the open middle */
+@media(min-width:1100px){
+#menu{padding:0;display:block}
+#menu main{width:100%;max-width:none;min-height:100vh;min-height:100dvh;margin:0;padding:0 clamp(24px,2.4vw,56px);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-rows:84px auto minmax(0,1fr) auto;align-items:center}
+#menu .brand,#menu #careerBox{display:contents}
+#menu .brand h1{grid-area:1/1;margin:0;margin-inline-end:38px!important;white-space:nowrap}
+#menu #careerBox header{grid-area:1/2;gap:18px;align-self:stretch;flex-wrap:nowrap}
+#menu .brand>button:not(#settingsOpen){grid-area:1/3}#menu .brand>#settingsOpen{grid-area:1/4;float:none}
+#menu .modes{gap:26px!important;flex:0 1 auto;align-self:stretch}
+#menu .modes button{height:auto;flex:none;padding:4px 0 0}
+#menu #careerBox :is(#penOnly,#continueCareer){min-height:40px}
+#menu #careerText{grid-area:2/1/3/-1;margin:0 0 14px;justify-self:start;max-width:980px}
+#menu section{grid-area:3/1/4/-1;align-self:start;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-top:min(5vh,48px)}
+#menu article{flex:0 0 clamp(360px,25.5vw,470px)}
+#menu .identity{min-height:96px}
+#menu article .pair:has(.stepYear){grid-template-columns:minmax(0,1fr) 36px auto 36px;gap:6px}#menu article .pair .yearBox{min-width:104px}
+#menu article .openCards{float:none;width:100%;margin:0 0 8px}#menu .openCards+.squad>summary{width:100%}
+#menu article header select{min-width:104px}
+#menu #cup{grid-area:3/1/4/-1;align-self:start;justify-self:center;width:min(1080px,100%);margin:3vh 0;background:#0f151af2;border:0;padding:32px 38px}
+#menu .playbar{grid-area:4/1/5/-1;position:sticky;bottom:0;margin:0 calc(-1*clamp(24px,2.4vw,56px));padding:18px clamp(24px,2.4vw,56px) 24px;justify-content:space-between;background:linear-gradient(#0b0f1400,#0b0f14f7 26%);z-index:5}
+#menu #matchViews{flex:0 0 auto;gap:2px!important}#menu #matchViews button{flex:none;padding:0 20px;min-height:46px}
+#menu #start{margin-inline-start:auto;width:clamp(330px,25.5vw,470px);min-height:66px}
+#menu.cupMode .brand h1{font-size:44px}
+}
+@media(min-width:1100px) and (max-height:760px){
+#menu main{grid-template-rows:64px auto minmax(0,1fr) auto}
+#menu section{padding-top:10px}#menu article,#menu article+article{padding-block:14px}
+#menu .identity{margin:6px 0 10px;min-height:66px}
+#menu article .openCards{float:right;width:143px}#menu .openCards+.squad>summary{width:calc(100% - 151px)}#menu .openCards+.squad .topPlayer{display:none}
+#menu #careerText{grid-area:3/1/4/-1;align-self:end;justify-self:center;width:calc(100% - 768px);margin:0 0 12px;z-index:1}
+#menu .playbar{padding-block:10px 12px}#menu #start{min-height:54px;font-size:27px!important}
+}
+@media(min-width:1100px) and (max-width:1320px){#menu .modes{gap:18px!important}#menu .modes button{font-size:18px}#menu .brand h1{margin-inline-end:22px!important;font-size:36px}#menu.cupMode .brand h1{font-size:36px}#menu .brand button,#menu .brand #settingsOpen{padding:0 9px}#menu .identity canvas{width:58px}}
+@media(max-width:1099px){
+#menu .playbar{position:sticky;bottom:0;z-index:5;background:var(--ink);padding:10px 0;margin-top:18px;box-shadow:0 30px 0 var(--ink)!important}
+#menu #start{min-height:56px;font-size:28px!important}
+#menu .modes button{background:none!important;min-height:46px}
+}
+@media(max-width:780px){
+#menu .brand h1{font-size:34px}#menu .modes{gap:0!important}
+#menu article+article{padding:16px 30px 16px 16px}#menu article{padding:16px 16px 16px 30px}
+#menu .playbar{gap:8px}#menu #matchViews{gap:2px!important}#menu #matchViews button{padding:0 4px;white-space:normal;line-height:1.1;font-size:15px!important}
+}
+@media(orientation:landscape) and (max-height:500px){#menu .playbar{position:static}}
+
+/* Tournament */
+#menu #cup{background:#0f151af2;border:0}
+#cup h2{font:700 34px/1 var(--disp);font-stretch:78%}#cup h3{font:600 20px var(--disp)}
+#cup header b{font:600 15px var(--ui)!important;letter-spacing:0!important;color:var(--quiet)!important}
+#cup .pool{background:#182026;border-radius:0;padding:14px 16px}#cup .pool b,#cup .versus b{letter-spacing:0;font:600 16px var(--disp);color:var(--quiet)}
+#cup table{font:500 15px var(--ui);font-variant-numeric:tabular-nums}#cup th{color:var(--quiet);font-weight:500}
+#cup .mine{color:var(--text);background:#cdfb4526;font-weight:700}#cup .pass{border-left:4px solid var(--lime)}
+/* The menu's round VS badge shares this class: undo its position, size and click-through here */
+#menu #cup .versus{display:block;position:static;transform:none;width:auto;height:auto;pointer-events:auto;border:0;border-radius:0;box-shadow:none;background:#1a232a;padding:24px;margin:14px 0;font:500 16px var(--ui)}#cup .versus h2{font-size:clamp(26px,3.4vw,46px);text-transform:uppercase;font-stretch:75%}
+#cup button.primary{font-size:24px!important;padding:14px 26px}#cup button:not(.primary){border-radius:4px;background:#ffffff17}
+#cup .fixture strong{font:700 20px var(--disp)}#cup summary{color:var(--text)}
+
+/* Dialogs */
+body dialog,body #attributes,body #settings,body #manager,body #result,body #playerDeck,body #varPanel{background:#11171d;border:0;border-radius:0;box-shadow:0 30px 90px #000c;backdrop-filter:none;color:var(--text);scrollbar-color:#46525a transparent}
+body dialog::backdrop{background:#05080bcc;backdrop-filter:none}
+body dialog h2,#settings h2{font:700 34px/1 var(--disp);font-stretch:78%;font-style:normal}
+dialog button{background:var(--lime);color:var(--ink);font:700 17px/1.1 var(--disp);min-height:44px}
+#settings #defaults,#resume,.handbook button{background:#ffffff1a!important;color:var(--text)!important}
+#settings header em{display:none}
+#settings b{color:var(--text)!important;font:600 20px var(--disp);letter-spacing:0;margin-top:22px}
+#settings label{border-color:#ffffff17;align-items:center}
+#settings small{color:var(--quiet)}#settings summary{color:var(--text)!important}
+#settings :is(select,input),#languageBox{accent-color:var(--lime)}
+#languageBox{background:#182026;border-radius:0}#voiceTest{border-radius:4px;background:#ffffff1f;color:var(--text)}
+#spaceQuest{border-radius:0;border:0}#spaceQuest button{border-radius:4px}
+@media(min-width:900px){
+#settings{width:min(960px,94vw)!important;padding:30px 36px!important;columns:2;column-gap:44px}
+#settings>:is(header,footer,#saveNote){column-span:all}
+#settings small{break-before:avoid}
+#settings>:is(label,#languageBox,.edition,details){break-inside:avoid}#settings>b{break-after:avoid}
+#settings header{margin-bottom:16px}#settings footer{margin-top:22px}
+}
+#manager{padding:28px!important}
+
+/* Player deck */
+#playerDeck .deckTitle{background:none;border-color:var(--rule);padding:20px 28px}
+#playerDeck h2{color:var(--quiet);font:600 14px var(--ui);letter-spacing:0;text-transform:none}
+#deckTeam{font:700 34px/1.05 var(--disp);font-stretch:78%}
+#playerDeck .deckShowcase{background:radial-gradient(ellipse at 50% 36%,#33414a,#11171d 70%)}
+#playerDeck .deckRoster{border-color:var(--rule)}
+#playerDeck button{border-radius:4px;border:0;background:#ffffff14;font:600 16px var(--disp)}
+#playerDeck .photoActions button,#playerDeck #deckSave{border-radius:4px;font:600 16px var(--disp)}
+#playerDeck #deckSave{background:var(--lime);color:var(--ink)}
+#playerDeck .deckTabs{background:none;padding:0;border-radius:0;gap:2px}
+#playerDeck .deckTabs button{border-radius:0;background:#ffffff0f;color:var(--quiet)}
+#playerDeck .deckTabs button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+#playerDeck #deckRows button{border-radius:0;border:0;border-bottom:1px solid #ffffff12;font:500 15px var(--ui)}
+#playerDeck #deckRows button[aria-current=true]{background:var(--lift);color:var(--text);box-shadow:inset 4px 0 var(--lime)}
+#playerDeck #deckRows b,#playerDeck #deckRows button[aria-current=true] b{background:none;color:var(--text);font:700 21px var(--disp)}
+#deckRows em{color:var(--quiet)}#deckRows i{color:#8f9a9c}
+#deckStats b{font:700 30px/1 var(--disp)}#deckStats{color:var(--quiet);row-gap:12px}
+@media(orientation:landscape) and (max-height:480px){#deckStats b{font-size:14px}#deckTeam{font-size:20px}#playerDeck .deckTitle{padding:8px 20px}#playerDeck .deckShowcase{grid-template-rows:auto;align-items:start;align-content:start}}
+
+/* Scoreboard */
+body #game #hud.league{border:0;border-radius:0;background:var(--ink);height:44px;line-height:44px;font:600 19px/44px var(--disp);font-stretch:85%;box-shadow:0 6px 24px #0007;top:16px}
+#hud.league .squadName{padding:0 20px 0 26px;font-weight:600}#hud.league .squadName:nth-child(3){padding:0 26px 0 20px}
+#hud.league .squadName:before{width:9px;background:linear-gradient(90deg,var(--shirt) 60%,var(--trim) 60%)}
+#hud.league .squadName:nth-child(3):before{transform:scaleX(-1)}
+#hud.league .goals{background:var(--text);color:var(--ink);font:700 27px/44px var(--disp);padding:0 16px}
+#hud .clockFace{background:#232d34;font:500 19px/44px var(--disp);min-width:76px;text-align:center}
+#game #hud:not(.league){background:var(--ink)!important;border:0;border-radius:0;font-family:var(--disp)}
+#game #hud:not(.league) strong{color:var(--text)!important}
+@media(min-width:1100px){#game #hud:not(.league){top:16px;padding:12px 26px;font-size:21px}#game #restart{font-size:18px;padding:12px 20px;top:128px!important}}
+#game :is(#manage,#sound,#view,#back,#again,#pauseAct),#pad :is(#pauseAct,#keeperAct){font-size:14px!important;background:#0b0f14e6!important;border:0!important;border-radius:4px!important;box-shadow:none!important;backdrop-filter:none;color:var(--text)!important;font-family:var(--disp)!important;font-weight:600}
+#game :is(#manage,#sound,#view,#back):hover{background:#26313a!important}
+#game #profile{background:#0b0f14c9;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+#game #controls{background:linear-gradient(#0b0f1400,#0b0f14d0);color:#e2e8e4;text-shadow:0 1px 3px #000;padding-top:18px}
+#game #voiceLine,#game #restart{border-radius:0;background:#0b0f14d9;color:var(--text);font-family:var(--ui)}
+#game #restart{font:600 17px/1.3 var(--disp);border-bottom:3px solid var(--lime)}
+#keeperHelp{border:0!important;border-radius:0!important;background:#0b0f14d9!important}
+
+/* Touch controls keep their positions and sizes */
+#stick{border:2px solid #ffffff59;background:#0b0f1466;box-shadow:none}#stick:before,#stick:after{background:#ffffff26}
+#knob{background:#f3f5efe6;box-shadow:0 2px 12px #0008}
+#pad button{font-family:var(--disp);font-size:15px;box-shadow:none;background:#0b0f14b3;border:2px solid #ffffff73}
+#pad #passAct{background:#0b0f14b3;border-color:#fff}
+#pad #mainAct{background:var(--lime);color:var(--ink);border-color:var(--lime);font-size:19px;font-weight:700}
+
+/* Match messages */
+#game #message{background:var(--ink);border:0;border-radius:0;box-shadow:0 20px 60px #0009;backdrop-filter:none;color:var(--text);font:700 clamp(28px,4.4vw,64px)/1.05 var(--disp);font-stretch:78%;padding:18px 42px;border-bottom:5px solid var(--lime)}
+#game #message:empty{display:none}
+body.goalNow #game #message{left:0;right:0;width:100%!important;max-width:none!important;transform:none;top:auto!important;bottom:12%;text-wrap:balance;font-size:clamp(34px,6.6vw,120px)!important;line-height:.86;text-transform:uppercase;padding:18px 0 14px;background:linear-gradient(90deg,#0b0f1400,#0b0f14d9 22% 78%,#0b0f1400);border:0;box-shadow:none;animation:goalIn .5s cubic-bezier(.16,1,.3,1)}
+body.goalNow #game #message:before{content:'';position:absolute;inset:0 0 auto;height:10px;background:linear-gradient(var(--goal) 60%,var(--goalTrim) 60%);animation:goalBar .7s cubic-bezier(.16,1,.3,1)}
+@keyframes goalIn{from{opacity:0;letter-spacing:.16em}}
+@keyframes goalBar{from{transform:scaleX(0)}}
+
+/* Kick-off and replay wipe. It never blocks input. */
+#game:not([hidden]):after,body.reviewing #review:after{content:'';position:fixed;inset:-2px;z-index:20;pointer-events:none;background:linear-gradient(100deg,#0000 8%,var(--lime) 8% 13%,var(--ink) 13% 87%,var(--lime) 87% 92%,#0000 92%);animation:wipe .75s cubic-bezier(.6,0,.3,1) both}
+@keyframes wipe{from{transform:translateX(-15%) scaleX(1.5)}to{transform:translateX(170%) scaleX(1.5)}}
+#review{box-shadow:none;border-block:clamp(0px,5vh,54px) solid var(--ink)}
+#review header{background:var(--ink);border-radius:0;font:700 20px var(--disp);letter-spacing:0;margin-top:14px}
+#review button,#game #again{border-radius:4px;font-family:var(--disp)}#reviewProgress{background:var(--lime)}
+#varPanel header b{background:var(--lime);border-radius:0;font-family:var(--disp)}#varPanel h2{font:700 30px var(--disp);color:var(--text)}
+#varPanel button{background:var(--lime);color:var(--ink);border:0;border-radius:4px}
+@media(max-width:850px),(max-height:480px){
+body #game #hud.league{top:5px;height:36px;line-height:36px;font-size:16px;max-width:calc(100vw - 148px)}
+#hud.league .squadName,#hud.league .squadName:nth-child(3){padding:0 12px 0 14px}#hud.league .squadName:before{width:6px}
+#hud.league .goals{font:700 20px/36px var(--disp);padding:0 9px}#hud .clockFace{font:500 16px/36px var(--disp);min-width:50px;padding:0 6px}
+}
+@media(max-width:360px){body #game #hud.league{font-size:13px}#hud.league .goals{font-size:16px;padding:0 6px}#hud.league .squadName,#hud.league .squadName:nth-child(3){padding:0 6px 0 9px}#hud .clockFace{font-size:13px;min-width:40px}}
+@media(prefers-reduced-motion:reduce){#game:not([hidden]):after,body.reviewing #review:after{display:none}body.goalNow #game #message,body.goalNow #game #message:before{animation:none}}
