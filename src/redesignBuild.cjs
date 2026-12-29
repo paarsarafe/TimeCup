@@ -28,34 +28,32 @@ swap('const sky = new T.HemisphereLight(0xcbe2ff, 0x1e4d22, 0.58);','const sky =
 swap('const crossFill = new T.DirectionalLight(0xffe7c8, 0.36);\ncrossFill.position.set(36, 42, 26);','const crossFill = new T.DirectionalLight(0xfff1df, 0.95);\ncrossFill.position.set(26, 20, 44);')
 swap('float nearFade = smoothstep(5.5, 15.0, camDist);','float nearFade = smoothstep(32.0, 62.0, camDist);')
 // Leaner players: narrower shirt, shorts, thighs and boots on the same skeleton
-// Players and referee: one human body each, moved by the same pose code as before
-swap('const maxKitAniso =',read('athleteSetup.js').replace('ATHLETE_DATA',()=>read('athlete.json'))+'\nconst maxKitAniso =')
-swap('function part(parent, batchId, col, x, y, z, w, h, d, angle = 0, roll = 0, yaw = 0) {','function part() {}\nfunction headPart(parent, batchId, col, x, y, z, w, h, d, angle = 0, roll = 0, yaw = 0) {')
+// Players and referee: people in kits (athleteSetup.js), moved by athletePose.js from the game's own state
+const put=(text,o)=>Object.entries(o).reduce((t,[k,f])=>{if(t.split(k).length!==2)throw Error('Athlete slot '+k);return t.replace(k,()=>read(f))},text)
+swap('const keeperKits = [',put(read('athleteSetup.js'),{RIG_DATA:'rig.json',KIT_DATA:'kit.json',SKIN_DATA:'skin.json',MOTION_DATA:'motion.json',KIT_LOOK:'kitMaterial.js',SKIN_LOOK:'skinMaterial.js',POSE_CODE:'athletePose.js'})+'\nconst keeperKits = [')
 swap('\n  for (let i = 0; i <= 22; i++) {\n    const referee = i === 22;','\n  athlete.begin();\n  for (let i = 0; i <= 22; i++) {\n    const referee = i === 22;')
-swap(`      shirt.matrixAutoUpdate = false;
-      shirt.matrix.makeTranslation(0, .32, 0).scale(_clothScale).premultiply(_root.matrixWorld);
-      shirt.matrixWorldNeedsUpdate = true;
-`,'')
-swap('    // Pelvis / Sleek Athletic Shorts Waistband & Seat',`    athlete.dress(i, { skin, main, accent, shortCol, sockCol, cuffCol, look, keeper, captain, referee, name: p.name || '' });
-    athlete.show(i, R.domElement.height * scale * cam.projectionMatrix.elements[5] * .5 / Math.max(.5, cam.position.distanceTo(_root.position)));
-    athlete.bone(i, 0, _pelvis.matrixWorld);
-    athlete.bone(i, 1, _root.matrixWorld);
-    // Pelvis / Sleek Athletic Shorts Waistband & Seat`)
-swap('_gaze.position.set(0, .808, .043);','_gaze.position.fromArray(athlete.rest[2]);')
-swap('    // Sculpted Athletic Head\n',`    athlete.bone(i, 2, _gaze.matrixWorld.scale(athlete.headScale));
-    if (look.style === 5) for (let n = -3; n <= 3; n++) for (let k = 0; k < 4; k++) headPart(_gaze, B_HAIR_ORB, k & 1 ? look.hairRoot : look.hair, n * .021 * (1 - k * .05), .055 - k * .026, -.118 - .004 * k + Math.abs(n) * .009, .0105, .0165, .0105);
-    if (look.style === 6) { headPart(_gaze, B_HAIR_ORB, look.hair, 0, .172, -.103, .031, .028, .030); headPart(_gaze, B_HAIR_ORB, look.hairRoot, 0, .160, -.088, .024, .010, .024, 1.0); }
-    // Sculpted Athletic Head
-`)
-swap('_joint, _pelvis, d * .099, -.065, 0,','_joint, _pelvis, d * .112, -.065, 0,')
-swap('      // Lean Athletic Thigh + Clean','      athlete.bone(i, 3 + si * 5, _joint.matrixWorld);\n      // Lean Athletic Thigh + Clean')
-swap('      part(_tip, B_FAB_CALF, sockCol,','      athlete.bone(i, 4 + si * 5, _tip.matrixWorld);\n      part(_tip, B_FAB_CALF, sockCol,')
-swap('      const bk = look.bootKit;','      athlete.bone(i, 5 + si * 5, _ankle.matrixWorld);\n      const bk = look.bootKit;')
-swap('_joint, _root, d * .206, .514, .006,','_joint, _root, d * athlete.rest[11][0], athlete.rest[6][1], athlete.rest[6][2],')
-swap('      // Lean Athletic Upper Arm + Tailored','      athlete.bone(i, 6 + si * 5, _joint.matrixWorld);\n      // Lean Athletic Upper Arm + Tailored')
-swap('pivot(_tip, _joint, 0, -.326, 0, jump','pivot(_tip, _joint, 0, -.268, 0, jump')
-swap('      if (keeper) {\n        // Goalkeeper long sleeve','      athlete.bone(i, 7 + si * 5, _tip.matrixWorld);\n      if (keeper) {\n        // Goalkeeper long sleeve')
-swap('  for (let bi = 0; bi < batches.length; bi++) {\n    const b = batches[bi];\n    b.instanceMatrix.needsUpdate','  athlete.end();\n  for (let bi = 0; bi < batches.length; bi++) {\n    const b = batches[bi];\n    b.instanceMatrix.needsUpdate')
+// The old bodies were drawn from here to the end of the loop
+const from=s.indexOf('    _pelvis.matrixWorld.copy(_root.matrixWorld);'),to=s.indexOf('  }\n\n  for (let bi = 0; bi < batches.length; bi++) {',from)
+if(from<0||to<0)throw Error('Player loop')
+s=s.slice(0,from)+read('athleteHook.js')+s.slice(to)
+swap('  }\n\n  for (let bi = 0; bi < batches.length; bi++) {','  }\n  athlete.end();\n\n  for (let bi = 0; bi < batches.length; bi++) {')
+// Painted creases would fight the real folds
+swap('for (let j = 0; j < 10; j++) {\n      c.beginPath();\n      c.moveTo(0, 326 + 17 * j);','for (let j = 0; j < 0; j++) {\n      c.beginPath();\n      c.moveTo(0, 326 + 17 * j);')
+swap('c.fillStyle = chestShade;\n    c.fillRect(0, 150, 175, 100);\n    c.fillRect(W - 175, 150, 175, 100);','')
+// Players on the pitch look like their cards
+swap("tone=playerTones.get(p.name)||d?.[3]||0","tone=playerTones.get(p.name)||d?.[3]||knownTone(p)")
+swap("const skin = referee ? '#c38c63' : toneFor(p.name);","const seen = referee ? null : pitchLook(p), skin = seen ? seen.skin : '#c38c63';")
+swap('const look = getPlayerLook(p.name, skin, referee, p.season);','const look = getPlayerLook(p.name, skin, referee, p.season, seen);')
+swap('function getPlayerLook(name, skinHex, referee, season) {','function getPlayerLook(name, skinHex, referee, season, card) {')
+swap("(name + '|' + skinHex + '|' + season)","(name + '|' + skinHex + '|' + season + '|' + card.hair)")
+swap('    hair = HAIR_DARK[(h >>> 3) % HAIR_DARK.length];','    hair = card.hair;')
+swap('    hair = HAIR_MID[(h >>> 3) % HAIR_MID.length];','    hair = card.hair;')
+swap('    hair = HAIR_LIGHT[(h >>> 3) % HAIR_LIGHT.length];','    hair = card.hair;')
+swap('const style = referee ? 2 : seasonCut(name,season);','const style = referee ? 2 : card.style;')
+swap('const facialHair = referee ? 1 : (','const facialHair = referee ? 1 : card.facialHair ?? (')
+swap('function cardLook(p){',read('playerLook.js')+'function cardLook(p){')
+// Numbers stay readable on yellow and on light stripes
+swap('const isLight = _hsl.l > 0.68;',"const luma = x => { _col.set(x); _col.convertLinearToSRGB(); return _col.r * .299 + _col.g * .587 + _col.b * .114; };\n    const isLight = (/Stripe/i.test(k.pattern) ? (luma(base) + luma(trim)) / 2 : luma(base)) > .62;")
 // Menu stage: same renderer, without the match overlay
 swap('ring.visible=intro<.2','ring.visible=!window.tcStage&&intro<.2')
 swap('paintBroadcastPost(g,w,h,follow,intro)\n','if(window.tcStage){depth=-1;return}\npaintBroadcastPost(g,w,h,follow,intro)\n')
