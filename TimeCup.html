@@ -6114,8 +6114,9 @@ function dress(o, p, k) {
     // High-contrast ink selection for crisp broadcast legibility
     _col.set(base).getHSL(_hsl);
     const luma = x => { _col.set(x); _col.convertLinearToSRGB(); return _col.r * .299 + _col.g * .587 + _col.b * .114; };
-    const isLight = (/Stripe/i.test(k.pattern) ? (luma(base) + luma(trim)) / 2 : luma(base)) > .62;
-    const ink = isLight ? '#0f1d36' : '#f8fbff';
+    const striped = /Stripe/i.test(k.pattern), loud = striped && Math.abs(luma(base) - luma(trim)) > .6; // black and white: gold numbers
+    const isLight = !loud && (striped ? (luma(base) + luma(trim)) / 2 : luma(base)) > .62;
+    const ink = loud ? '#ffcf33' : isLight ? '#0f1d36' : '#f8fbff';
     const outline = isLight ? 'rgba(255,255,255,0.90)' : 'rgba(6,14,32,0.92)';
     const trimGold = isLight ? '#c89b32' : '#f2cf68';
 
@@ -9176,7 +9177,7 @@ const pitchLooks=new Map()
 function pitchLook(p){
  p={name:p.name,season:p.season,team:p.team||String(teams[p.side]).replace(/ \d{4}$/,'')} // players on the pitch only know their side
  const id=p.name+'|'+p.season+'|'+p.team;let look=pitchLooks.get(id);if(look)return look
- const card=cardLook(p),tone=headProfile(p)[1]||0,seed=playerSeed(foldName(p.name)),pick=seed%20
+ const card=cardLook(p),tone=headProfile(p)[1]||knownTone(p),seed=playerSeed(foldName(p.name)),pick=seed%20
  const hair=card.hair||headProfile(p)[2]||(tone>4?'#1a1514':!tone?['#1d1715','#2a1d17','#35231a'][seed%3]:tone>2?(pick<12?'#241915':'#38261c'):pick<8?'#2a1d17':pick<15?'#432c1f':pick<18?'#5e412b':'#93714a')
  look={skin:tone?palette[tone]:toneFor(p.name),hair,style:card.cut,facialHair:{7:0,0:2,1:2,2:3,3:1}[card.facial]}
  pitchLooks.set(id,look);return look
@@ -9237,7 +9238,7 @@ function headProfile(p){
  const known=Object.hasOwn(profiles,k)?profiles[k]:null
  if(known)return known
  const d=y>=2010&&y<=2030?lookData[k]:null
- const look=cardLook(p),tone=playerTones.get(p.name)||d?.[3]||knownTone(p)
+ const look=cardLook(p),tone=playerTones.get(p.name)||d?.[3]||0
  const seed=playerSeed(k),cut=d?look.cut:([0,1,2,3,7][seed%5])
  const beard=d&&y>=2022&&[251,252,289,245].includes(d[2])
  let face

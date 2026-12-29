@@ -10,7 +10,7 @@ const pitchLooks=new Map()
 function pitchLook(p){
  p={name:p.name,season:p.season,team:p.team||String(teams[p.side]).replace(/ \d{4}$/,'')} // players on the pitch only know their side
  const id=p.name+'|'+p.season+'|'+p.team;let look=pitchLooks.get(id);if(look)return look
- const card=cardLook(p),tone=headProfile(p)[1]||0,seed=playerSeed(foldName(p.name)),pick=seed%20
+ const card=cardLook(p),tone=headProfile(p)[1]||knownTone(p),seed=playerSeed(foldName(p.name)),pick=seed%20
  const hair=card.hair||headProfile(p)[2]||(tone>4?'#1a1514':!tone?['#1d1715','#2a1d17','#35231a'][seed%3]:tone>2?(pick<12?'#241915':'#38261c'):pick<8?'#2a1d17':pick<15?'#432c1f':pick<18?'#5e412b':'#93714a')
  look={skin:tone?palette[tone]:toneFor(p.name),hair,style:card.cut,facialHair:{7:0,0:2,1:2,2:3,3:1}[card.facial]}
  pitchLooks.set(id,look);return look

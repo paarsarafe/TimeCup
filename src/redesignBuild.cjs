@@ -41,7 +41,6 @@ swap('  }\n\n  for (let bi = 0; bi < batches.length; bi++) {','  }\n  athlete.en
 swap('for (let j = 0; j < 10; j++) {\n      c.beginPath();\n      c.moveTo(0, 326 + 17 * j);','for (let j = 0; j < 0; j++) {\n      c.beginPath();\n      c.moveTo(0, 326 + 17 * j);')
 swap('c.fillStyle = chestShade;\n    c.fillRect(0, 150, 175, 100);\n    c.fillRect(W - 175, 150, 175, 100);','')
 // Players on the pitch look like their cards
-swap("tone=playerTones.get(p.name)||d?.[3]||0","tone=playerTones.get(p.name)||d?.[3]||knownTone(p)")
 swap("const skin = referee ? '#c38c63' : toneFor(p.name);","const seen = referee ? null : pitchLook(p), skin = seen ? seen.skin : '#c38c63';")
 swap('const look = getPlayerLook(p.name, skin, referee, p.season);','const look = getPlayerLook(p.name, skin, referee, p.season, seen);')
 swap('function getPlayerLook(name, skinHex, referee, season) {','function getPlayerLook(name, skinHex, referee, season, card) {')
@@ -53,7 +52,8 @@ swap('const style = referee ? 2 : seasonCut(name,season);','const style = refere
 swap('const facialHair = referee ? 1 : (','const facialHair = referee ? 1 : card.facialHair ?? (')
 swap('function cardLook(p){',read('playerLook.js')+'function cardLook(p){')
 // Numbers stay readable on yellow and on light stripes
-swap('const isLight = _hsl.l > 0.68;',"const luma = x => { _col.set(x); _col.convertLinearToSRGB(); return _col.r * .299 + _col.g * .587 + _col.b * .114; };\n    const isLight = (/Stripe/i.test(k.pattern) ? (luma(base) + luma(trim)) / 2 : luma(base)) > .62;")
+swap('const isLight = _hsl.l > 0.68;',"const luma = x => { _col.set(x); _col.convertLinearToSRGB(); return _col.r * .299 + _col.g * .587 + _col.b * .114; };\n    const striped = /Stripe/i.test(k.pattern), loud = striped && Math.abs(luma(base) - luma(trim)) > .6; // black and white: gold numbers\n    const isLight = !loud && (striped ? (luma(base) + luma(trim)) / 2 : luma(base)) > .62;")
+swap("const ink = isLight ? '#0f1d36' : '#f8fbff';","const ink = loud ? '#ffcf33' : isLight ? '#0f1d36' : '#f8fbff';")
 // Menu stage: same renderer, without the match overlay
 swap('ring.visible=intro<.2','ring.visible=!window.tcStage&&intro<.2')
 swap('paintBroadcastPost(g,w,h,follow,intro)\n','if(window.tcStage){depth=-1;return}\npaintBroadcastPost(g,w,h,follow,intro)\n')
