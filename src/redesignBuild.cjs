@@ -76,6 +76,11 @@ if(s.includes("graphics:'2d',mobile:'on'")){
  swap("graphics:'2d',mobile:'on'","graphics:'3d',mobile:'on'")
  swap("try{Object.assign(prefs,JSON.parse(localStorage.getItem(prefsKey))||{})}catch{}","try{Object.assign(prefs,JSON.parse(localStorage.getItem(prefsKey))||{});if(!localStorage.getItem('timecup.opens3d')){prefs.graphics='3d';localStorage.setItem(prefsKey,JSON.stringify(prefs));localStorage.setItem('timecup.opens3d','1')}}catch{}")
 }
+// Phones can change the visible size without a resize event; a smaller picture was then drawn over the old one
+swap('touchLabels();if(ratio!==','touchLabels();if(screen2.width!==Math.round(innerWidth*ratio)||screen2.height!==Math.round(innerHeight*ratio)||ratio!==')
+// The taped referee moves between two pictures of the film like the players do
+swap('ref.position.x=f.refX;ref.position.z=f.refZ;refPhase=f.phase;','ref.position.x=f.refX+frac*(n.refX-f.refX);ref.position.z=f.refZ+frac*(n.refZ-f.refZ);refPhase=f.phase+frac*(n.phase-f.phase);')
+swap('g.translate(w*.5,Math.max(83,h*.18))','g.translate(w*.5,Math.max(replay?112:83,h*.18))') // below the replay bar on low screens
 const music=require('fs').readFileSync('menuMusic.mp3').toString('base64')
 return s+'<style>'+read('redesign.css')+'</style><script>'+read('redesign.js')+'</script><script>'+read('menuMusic.js').replace('MUSICDATA',()=>music)+'</script>'
 }
